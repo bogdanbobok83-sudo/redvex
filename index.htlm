@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REDVEX</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100713;color:white;
+ font-family:Arial,sans-serif;padding:20px;padding-bottom:90px
+}
+header{display:flex;justify-content:space-between;align-items:center;margin:10px 0 25px}
+.logo{font-size:25px;font-weight:900;color:#ff3157;text-shadow:0 0 15px #ff174e}
+.profile{background:#32172f;border:1px solid #853052;padding:10px;border-radius:14px}
+.hero{
+ background:linear-gradient(135deg,#57102f,#24102d,#140b20);
+ border:1px solid #a52c53;border-radius:22px;padding:22px;
+ box-shadow:0 0 25px #a21d4633
+}
+.small{color:#c7a6c8;font-size:12px}
+.balance{font-size:34px;font-weight:900;color:#ff4265;margin:10px 0}
+h2{font-size:19px;margin-top:28px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.game{
+ background:linear-gradient(145deg,#35152f,#1b1024);
+ border:1px solid #73304e;border-radius:18px;padding:17px 12px;
+ min-height:130px;cursor:pointer;transition:.2s
+}
+.game:active{transform:scale(.96)}
+.emoji{font-size:35px}
+.game h3{margin:9px 0 5px;color:#ff5271}
+.game p{font-size:12px;color:#c5a9c7;margin:0}
+button{
+ border:0;background:linear-gradient(90deg,#ff174e,#a51aff);
+ color:white;font-weight:bold;padding:13px 20px;border-radius:12px;cursor:pointer
+}
+.wide{width:100%;margin-top:14px}
+.notice{margin-top:20px;color:#b99bbd;font-size:11px;text-align:center}
+nav{
+ position:fixed;bottom:0;left:0;right:0;display:flex;
+ justify-content:space-around;background:#1b0d20;
+ border-top:1px solid #71304e;padding:15px 5px
+}
+nav span{font-size:12px;color:#d6b5d7}
+nav span:first-child{color:#ff4265}
+#message{margin-top:18px;padding:15px;background:#29132c;border-radius:14px;display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">REDVEX</div>
+ <div class="profile">👤 Профиль</div>
+</header>
+
+<section class="hero">
+ <div class="small">ТВОЙ ИГРОВОЙ БАЛАНС</div>
+ <div class="balance"><span id="balance">1000</span> GOLD</div>
+ <div class="small">Бесплатные виртуальные очки</div>
+ <button class="wide" onclick="bonus()">🎁 Получить бонус</button>
+</section>
+
+<h2>🔥 МИНИ-ИГРЫ</h2>
+<section class="games">
+ <div class="game" onclick="openGame('ROCKET 🚀')">
+  <div class="emoji">🚀</div><h3>ROCKET</h3><p>Запускай ракету</p>
+ </div>
+ <div class="game" onclick="openGame('MINES 💣')">
+  <div class="emoji">💣</div><h3>MINES</h3><p>Найди безопасные клетки</p>
+ </div>
+ <div class="game" onclick="openGame('CHICKEN 🐔')">
+  <div class="emoji">🐔</div><h3>CHICKEN</h3><p>Переходи дорогу</p>
+ </div>
+ <div class="game" onclick="openGame('COW 🐮')">
+  <div class="emoji">🐮</div><h3>COW</h3><p>Мини-игра с коровой</p>
+ </div>
+</section>
+
+<div id="message"></div>
+<div class="notice">REDVEX © 2026<br>Бесплатная аркада для развлечения</div>
+
+<nav>
+ <span>🏠 Главная</span>
+ <span>🎮 Игры</span>
+ <span>👤 Профиль</span>
+</nav>
+
+<script>
+let balance=1000;
+let bonusTaken=false;
+
+function bonus(){
+ if(bonusTaken){alert("Бонус уже получен!");return}
+ balance+=100;
+ bonusTaken=true;
+ document.getElementById("balance").textContent=balance;
+ alert("Ты получил 100 виртуальных GOLD!");
+}
+
+function openGame(name){
+ const box=document.getElementById("message");
+ box.style.display="block";
+ box.innerHTML="<b>"+name+"</b><br><br>Эта мини-игра скоро появится!<br><br><button onclick='closeGame()'>Понятно</button>";
+}
+
+function closeGame(){
+ document.getElementById("message").style.display="none";
+}
+</script>
+</body>
+</html>
